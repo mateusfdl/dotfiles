@@ -24,7 +24,6 @@
     ../../modules/nixos/desktop/soundcloud.nix
     ../../modules/nixos/dev/toolchain.nix
     ../../modules/nixos/dev/zephyr.nix
-    ../../modules/nixos/games/dofus.nix
     ./packages.nix
   ];
 
