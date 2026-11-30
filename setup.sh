@@ -343,7 +343,7 @@ build_and_install_iosevka() (
   DOCKER_HOST="$(run_limactl list "$FONT_VM" --format 'unix://{{.Dir}}/sock/docker.sock')"
   export DOCKER_HOST
   TMPDIR="$FONT_WORK_DIR" PN="$FONT_JOBS" \
-    "$DOTFILES_DIR/scripts/executable_download_and_patch_iosevka" ss04 "$FONT_WORK_DIR/fonts"
+    bash "$DOTFILES_DIR/scripts/executable_download_and_patch_iosevka" ss04 "$FONT_WORK_DIR/fonts"
   cp "$FONT_WORK_DIR"/fonts/*.ttf "$FONT_DIR"
 )
 
