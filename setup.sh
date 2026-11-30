@@ -10,7 +10,6 @@ readonly DOTFILES_DIR="$HOME/codes/dotfiles"
 readonly CHEZMOI_DIR="$HOME/.local/share/chezmoi"
 readonly STATE_DIR="$HOME/.local/state/dotfiles-setup"
 readonly SSH_KEY="$HOME/.ssh/id_ed25519"
-readonly TCC_DB="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 readonly NIX_BIN="/nix/var/nix/profiles/default/bin/nix"
 readonly NIX_PROFILE="/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 readonly BREW_BIN="/opt/homebrew/bin/brew"
@@ -53,10 +52,6 @@ mark_done() {
 
 system_is_active() {
   [[ -L "$CURRENT_SYSTEM" ]]
-}
-
-has_full_disk_access() {
-  head -c 1 "$TCC_DB" >/dev/null 2>&1
 }
 
 check_machine() {
@@ -240,7 +235,7 @@ apply_dotfiles() {
 }
 
 request_full_disk_access() {
-  if system_is_active || has_full_disk_access; then
+  if system_is_active || is_done full-disk-access; then
     skip "Full Disk Access"
     return
   fi
@@ -248,7 +243,7 @@ request_full_disk_access() {
   log "Open the Full Disk Access settings"
   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
   wait_for_enter "Give Full Disk Access to this terminal."
-  has_full_disk_access || fail "no Full Disk Access: quit the terminal, open it and run this script again"
+  mark_done full-disk-access
 }
 
 install_homebrew() {
