@@ -36,7 +36,7 @@ in
     tree-sitter
     tmuxinator
     uv
-    yq
+    yq-go
     zola
 
     pythonEnv
