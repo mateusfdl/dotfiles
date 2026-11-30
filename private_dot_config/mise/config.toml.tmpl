@@ -12,12 +12,11 @@ go = "latest"
 node = "24.14.1"
 rust = "stable"
 lua = "latest"
-k6 = "latest"
-chezmoi = "latest"
 pnpm = "latest"
 zig = "latest"
 bun = "latest"
 {{- if eq .chezmoi.os "linux" }}
+k6 = "latest"
 opam = { version = "latest", asset_pattern = "opam-*-{gnu_arch}-{os}" }
 {{- end }}
 
@@ -29,12 +28,8 @@ swiftformat = "latest"
 swiftgen = "latest"
 swiftlint = "latest"
 tuist = "4.24.0"
-fzf = "latest"
 ruby = "latest"
 opam = "latest"
-lazygit = "latest"
-stylua = "latest"
-"aqua:neovim/neovim" = "latest"
 flutter = "latest"
 {{- end }}
 
