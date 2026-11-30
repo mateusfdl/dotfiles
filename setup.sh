@@ -15,6 +15,11 @@ readonly NIX_PROFILE="/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 readonly BREW_BIN="/opt/homebrew/bin/brew"
 readonly CURRENT_SYSTEM="/run/current-system"
 readonly SYNTHETIC_CONF="/etc/synthetic.conf"
+readonly GHOSTTY_DIR="$HOME/.config/ghostty"
+readonly FONT_DIR="$HOME/Library/Fonts"
+readonly FONT_WORK_DIR="$HOME/.cache/dotfiles-iosevka"
+readonly FONT_VM="dotfiles-iosevka"
+readonly FONT_JOBS=6
 readonly NIX=("$NIX_BIN" --extra-experimental-features "nix-command flakes")
 
 log() {
@@ -36,6 +41,10 @@ run_gh() {
 
 run_chezmoi() {
   "${NIX[@]}" run nixpkgs#chezmoi -- "$@"
+}
+
+run_limactl() {
+  "${NIX[@]}" shell nixpkgs#lima --command limactl "$@"
 }
 
 wait_for_enter() {
@@ -295,6 +304,71 @@ activate_system() {
     switch --flake "$DOTFILES_DIR/nix#$FLAKE_HOST"
 }
 
+use_installed_tools() {
+  export PATH="/etc/profiles/per-user/$ACCOUNT_NAME/bin:$CURRENT_SYSTEM/sw/bin:$PATH"
+}
+
+ghostty_theme() {
+  local setting
+  setting="$(<"$GHOSTTY_DIR/switch-theme")"
+  printf '%s\n' "${setting#theme=}"
+}
+
+apply_dark_theme() {
+  local theme
+  theme="$(ghostty_theme)"
+  if [[ -s "$GHOSTTY_DIR/themes/$theme" ]]; then
+    skip "$theme theme"
+    return
+  fi
+
+  log "Apply the $theme theme"
+  DARK_THEME="$theme" "$HOME/scripts/switch-theme-mode" dark
+  theme="$(ghostty_theme)"
+  [[ -s "$GHOSTTY_DIR/themes/$theme" ]] || fail "Ghostty has no $theme theme"
+}
+
+remove_font_build() {
+  run_limactl stop "$FONT_VM" || true
+  run_limactl delete --force "$FONT_VM" || true
+  rm -rf "$FONT_WORK_DIR"
+}
+
+build_and_install_iosevka() (
+  trap remove_font_build EXIT
+  mkdir -p "$FONT_WORK_DIR" "$FONT_DIR"
+  run_limactl start --tty=false --name="$FONT_VM" --cpus="$FONT_JOBS" --memory=8 --disk=20 \
+    --mount-only="$FONT_WORK_DIR:w" template:docker
+
+  DOCKER_HOST="$(run_limactl list "$FONT_VM" --format 'unix://{{.Dir}}/sock/docker.sock')"
+  export DOCKER_HOST
+  TMPDIR="$FONT_WORK_DIR" PN="$FONT_JOBS" \
+    "$DOTFILES_DIR/scripts/executable_download_and_patch_iosevka" ss04 "$FONT_WORK_DIR/fonts"
+  cp "$FONT_WORK_DIR"/fonts/*.ttf "$FONT_DIR"
+)
+
+install_iosevka() {
+  if is_done iosevka; then
+    skip "Iosevka"
+    return
+  fi
+
+  log "Build and install Iosevka"
+  build_and_install_iosevka
+  mark_done iosevka
+}
+
+install_mise_tools() {
+  if is_done mise; then
+    skip "mise tools"
+    return
+  fi
+
+  log "Install the mise tools"
+  mise -C "$HOME" install --yes
+  mark_done mise
+}
+
 main() {
   check_machine
   set_machine_names
@@ -312,6 +386,10 @@ main() {
   request_full_disk_access
   install_homebrew
   activate_system
+  use_installed_tools
+  apply_dark_theme
+  install_iosevka
+  install_mise_tools
   log "Setup complete"
 }
 
