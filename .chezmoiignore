@@ -1,5 +1,8 @@
 nix/
 setup.sh
+README.md
+sweep
+sweep/**
 **/.git/
 .config/hypr
 .config/hypr/**
