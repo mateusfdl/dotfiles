@@ -3,9 +3,6 @@ MISE_GO_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/go"
 MISE_LUA_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/lua"
 MISE_NODE_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/node"
 MISE_RUST_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/rust"
-{{- if eq .chezmoi.os "darwin" }}
-MISE_RUBY_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/ruby"
-{{- end }}
 
 [tools]
 go = "latest"
@@ -28,7 +25,6 @@ swiftformat = "latest"
 swiftgen = "latest"
 swiftlint = "latest"
 tuist = "4.24.0"
-ruby = "latest"
 opam = "latest"
 flutter = "latest"
 {{- end }}
