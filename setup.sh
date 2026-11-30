@@ -258,11 +258,25 @@ install_homebrew() {
   /bin/bash -c "$installer"
 }
 
+back_up_shell_files() {
+  local file backup
+  for file in /etc/bashrc /etc/zshrc; do
+    backup="$file.before-nix-darwin"
+    [[ -f "$file" && ! -L "$file" ]] || continue
+    [[ ! -e "$backup" && ! -L "$backup" ]] || fail "$backup already exists: check it and $file"
+
+    log "Move $file to $backup"
+    sudo mv "$file" "$backup"
+  done
+}
+
 activate_system() {
   if system_is_active; then
     skip "nix-darwin"
     return
   fi
+
+  back_up_shell_files
 
   log "Activate nix-darwin"
   sudo -H "${NIX[@]}" run --inputs-from "$DOTFILES_DIR/nix" nix-darwin#darwin-rebuild -- \
