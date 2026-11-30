@@ -9,7 +9,7 @@ RELEASE_URL="https://github.com/be5invis/Iosevka/releases/download/v$VERSION/ttf
 
 OUTDIR="${2:-$PWD/patched-iosevka-$STYLE}"
 
-TEMPDIR=$(mktemp -d)
+TEMPDIR=$(mktemp -d "${TMPDIR:-/tmp}/iosevka.XXXXXX")
 trap 'rm -rf "$TEMPDIR"' EXIT
 
 {
@@ -20,13 +20,21 @@ trap 'rm -rf "$TEMPDIR"' EXIT
 
   docker run \
     --rm \
+    -e "PN=${PN:-0}" \
     -v "$TEMPDIR/in:/in" \
     -v "$TEMPDIR/out:/out" nerdfonts/patcher \
     --complete \
     --use-single-width-glyphs
 } >&2
 
+EXPECTED=$(find "$TEMPDIR/in" -name '*.ttf' | wc -l)
+PATCHED=$(find "$TEMPDIR/out" -name '*.ttf' | wc -l)
+if [ "$PATCHED" -ne "$EXPECTED" ]; then
+  echo "patched $PATCHED of $EXPECTED fonts" >&2
+  exit 1
+fi
+
 mkdir -p "$OUTDIR"
-cp "$TEMPDIR"/out/* "$OUTDIR"
+cp "$TEMPDIR"/out/*.ttf "$OUTDIR"
 
 echo "$OUTDIR"
