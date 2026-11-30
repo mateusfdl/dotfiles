@@ -21,6 +21,11 @@
     ../../modules/nixos/ssh/sshfs.nix
     ../../modules/nixos/games/steam.nix
     ../../modules/nixos/dev/vscode.nix
+    ../../modules/nixos/desktop/discord.nix
+    ../../modules/nixos/desktop/morgen.nix
+    ../../modules/nixos/desktop/mpv.nix
+    ../../modules/nixos/desktop/obsidian.nix
+    ../../modules/nixos/desktop/spotify.nix
     ../../modules/nixos/desktop/soundcloud.nix
     ../../modules/nixos/dev/toolchain.nix
     ../../modules/nixos/dev/zephyr.nix
@@ -29,10 +34,7 @@
 
   networking.hostName = "desktop";
 
-  home-manager.users.${username}.imports = [
-    ../../home/matheus
-    ../../home/matheus/linux.nix
-  ];
+  home-manager.users.${username} = import ../../home/matheus;
 
   programs.ssh.startAgent = true;
 
