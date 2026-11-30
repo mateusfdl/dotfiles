@@ -7,10 +7,7 @@ size = 16
 family = "IosevkaSS04 Nerd Font Mono"
 
 [notes.vault]
-path = ""
-
-[pi]
-path = "~/.pi/agent/"
+path = "$HOME/Documents/personal-org-mode/Personal"
 
 [git]
 name = "Matheus Lima"

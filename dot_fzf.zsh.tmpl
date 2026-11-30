@@ -2,16 +2,8 @@
 if [[ ! "$PATH" == ~/.fzf/bin* ]]; then
   PATH="${PATH:+${PATH}:}~/.fzf/bin"
 fi
+{{ end }}
 source <(fzf --zsh)
-{{ end }}
-{{ if eq .chezmoi.os "darwin" }}
-if [[ ! "$PATH" == */usr/local/opt/fzf/bin* ]]; then
-  export PATH="${PATH:+${PATH}:}/opt/homebrew/opt/fzf/bin"
-fi
-
-[[ $- == *i* ]] && source "/opt/homebrew/opt/fzf/shell/completion.zsh" 2> /dev/null
-source "/opt/homebrew/opt/fzf/shell/key-bindings.zsh"
-{{ end }}
 
 export FZF_DEFAULT_OPTS='--height 1% --layout=reverse --bind "ctrl-y:execute-silent(echo {} | xclip -selection clipboard)" --bind "ctrl-c:execute-silent(cat {} | xclip -selection clipboard)"'
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'

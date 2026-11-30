@@ -3,10 +3,13 @@
 unalias z 2> /dev/null
 
 path_prepend() {
-  case ":$PATH:" in
-    *":$1:"*) ;;
-    *) export PATH="$1:$PATH" ;;
-  esac
+  local rest=":$PATH:"
+  while [ "$rest" != "${rest#*:"$1":}" ]; do
+    rest="${rest%%:"$1":*}:${rest#*:"$1":}"
+  done
+  rest="${rest#:}"
+  rest="${rest%:}"
+  export PATH="$1${rest:+:$rest}"
 }
 
 z() {

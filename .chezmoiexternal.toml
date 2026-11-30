@@ -3,12 +3,17 @@
     url = "https://github.com/ohmyzsh/ohmyzsh.git"
     refreshPeriod = "168h"
 
+[".oh-my-zsh/custom/plugins/zsh-autosuggestions"]
+    type = "git-repo"
+    url = "https://github.com/zsh-users/zsh-autosuggestions.git"
+    refreshPeriod = "168h"
+
 [".config/nvim"]
     type = "git-repo"
     url = "https://github.com/mateusfdl/nvim.git"
-    refreshPeriod = "1h"
+    refreshPeriod = "24h"
 
 [".config/quickshell"]
     type = "git-repo"
     url = "git@github.com:mateusfdl/qs.git"
-    refreshPeriod = "1h"
+    refreshPeriod = "24h"
