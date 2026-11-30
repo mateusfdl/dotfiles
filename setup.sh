@@ -365,6 +365,7 @@ install_mise_tools() {
   fi
 
   log "Install the mise tools"
+  run_chezmoi apply --source "$DOTFILES_DIR" "$HOME/.config/mise"
   mise -C "$HOME" install --yes
   mark_done mise
 }
