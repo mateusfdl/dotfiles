@@ -14,6 +14,7 @@ readonly NIX_BIN="/nix/var/nix/profiles/default/bin/nix"
 readonly NIX_PROFILE="/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 readonly BREW_BIN="/opt/homebrew/bin/brew"
 readonly CURRENT_SYSTEM="/run/current-system"
+readonly SYNTHETIC_CONF="/etc/synthetic.conf"
 readonly NIX=("$NIX_BIN" --extra-experimental-features "nix-command flakes")
 
 log() {
@@ -270,6 +271,16 @@ back_up_shell_files() {
   done
 }
 
+create_synthetic_conf() {
+  if [[ -e "$SYNTHETIC_CONF" ]]; then
+    skip "$SYNTHETIC_CONF"
+    return
+  fi
+
+  log "Create $SYNTHETIC_CONF"
+  printf 'nix\n' | sudo tee "$SYNTHETIC_CONF" >/dev/null
+}
+
 activate_system() {
   if system_is_active; then
     skip "nix-darwin"
@@ -277,6 +288,7 @@ activate_system() {
   fi
 
   back_up_shell_files
+  create_synthetic_conf
 
   log "Activate nix-darwin"
   sudo -H "${NIX[@]}" run --inputs-from "$DOTFILES_DIR/nix" nix-darwin#darwin-rebuild -- \
