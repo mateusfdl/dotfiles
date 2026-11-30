@@ -35,6 +35,7 @@
     ./uv.nix
     ./vikunja-cli.nix
     ./yq.nix
+    ./z.nix
     ./zola.nix
   ];
 
