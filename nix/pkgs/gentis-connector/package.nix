@@ -4,7 +4,7 @@
   fetchgit,
 }:
 let
-  rev = "b96ec7419cfca7774190e7149917922d343b6eb9";
+  rev = "e0e5f7f9367f8925c11b958e93262092b52b0fce";
   shortRev = lib.substring 0 7 rev;
 in
 buildGoModule {
@@ -14,7 +14,7 @@ buildGoModule {
   src = fetchgit {
     url = "https://git.matheusfdl.dev/mateusfdl/channer.git";
     inherit rev;
-    hash = "sha256-ta7otQtLxr2L2Bw9N11nQT3+KO+zP7WKfXt6xeZdmdo=";
+    hash = "sha256-UQ/HPPPYHHoRznKZ4mE5Z3Pt3kSfBK2H2vk+pwU5U0Y=";
   };
 
   vendorHash = "sha256-VMKF82vS2W0aUR1Up3+3Su9IvkuUHO3Guj7jNamTbjA=";
