@@ -20,13 +20,13 @@ let
 in
 clangStdenv.mkDerivation {
   pname = "raddebugger";
-  version = "0.9.29-alpha-unstable-2026-11-02";
+  version = "0.9.29-alpha-unstable-2026-11-04";
 
   src = fetchFromGitHub {
     owner = "EpicGames";
     repo = "raddebugger";
-    rev = "5ddba649d3e3232c7380df1c00f01f340662501d";
-    hash = "sha256-3Pbr+HyD+qGXNwHRq4dBEU149vD2iIV3wljRhmAt0XQ=";
+    rev = "5b0d5f67a46af5fffa52322e95a116dabf393103";
+    hash = "sha256-fmFGAI2MCvvWAJ1GgmQ3rZOw5ocU+FzRpYSQeUH/z0o=";
   };
 
   strictDeps = true;

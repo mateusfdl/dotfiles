@@ -6,11 +6,11 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "paseo-desktop";
-  version = "0.16.1";
+  version = "0.18.2";
 
   src = fetchurl {
     url = "https://github.com/getpaseo/paseo/releases/download/v${finalAttrs.version}/Paseo-x86_64.AppImage";
-    hash = "sha256-oYDhuC3btcxzRAMYWLAL9g43gxuLPSKre68xJYij4aM=";
+    hash = "sha256-kBQgF/UAeOv9v1SnIyQs1hfcmq4nN5u3jmwuOcHPecc=";
   };
 
   extraInstallCommands = ''

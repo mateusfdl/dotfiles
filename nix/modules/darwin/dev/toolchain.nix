@@ -30,6 +30,10 @@ in
     PKG_CONFIG_PATH = "${sw}/lib/pkgconfig:${sw}/share/pkgconfig";
   };
 
-  environment.systemPackages =
-    [ pkgs.pkg-config ] ++ map lib.getBin libs ++ map lib.getDev libs ++ map lib.getLib libs;
+  environment.systemPackages = [
+    pkgs.pkg-config
+  ]
+  ++ map lib.getBin libs
+  ++ map lib.getDev libs
+  ++ map lib.getLib libs;
 }
