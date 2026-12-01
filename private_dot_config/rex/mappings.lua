@@ -38,7 +38,7 @@ end
 
 local function session_mappings()
 	map("s", "session.switch")
-	map("shift+f", "session.switch")
+	map("shift+f", "session_picker")
 	map("shift+9", "session.previous")
 	map("shift+0", "session.next")
 	map("shift+4", "session.rename")
