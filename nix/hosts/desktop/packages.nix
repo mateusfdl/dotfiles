@@ -2,6 +2,7 @@
 {
   environment.systemPackages = with pkgs; [
     bubblewrap
+    gentis-connector
     ghostty
     glib
     nftables
