@@ -6,6 +6,7 @@
     ../../modules/nixos
     ../../modules/nixos/k8s/k3s.nix
     ../../modules/nixos/k8s/argocd.nix
+    ../../modules/nixos/k8s/gentis.nix
     ./maintenance.nix
     ../../modules/nixos/ssh/openssh.nix
     ../../modules/nixos/monitoring/alloy.nix

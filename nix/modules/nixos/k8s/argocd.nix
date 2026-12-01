@@ -53,6 +53,8 @@ let
         "wakapi"
         "vikunja"
         "penpot"
+        "loki"
+        "gentis"
       ];
 
   certManagerApp = pkgs.writeText "argocd-cert-manager-app.yaml" ''
