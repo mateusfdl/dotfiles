@@ -13,3 +13,5 @@ vscode-langservers-extracted
 @vue/typescript-plugin
 markdownlint-cli
 eslint
+@openai/codex
+@earendil-works/pi-coding-agent
