@@ -39,10 +39,6 @@
 
   programs.ssh.startAgent = true;
 
-  services.tailscale.extraSetFlags = [
-    "--ssh"
-  ];
-
   users.users.${username}.extraGroups = [
     "video"
     "audio"

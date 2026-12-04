@@ -5,6 +5,7 @@
     extraSetFlags = [
       "--operator=${username}"
       "--accept-routes"
+      "--ssh"
     ];
   };
 }
