@@ -43,6 +43,6 @@ buildGoModule {
     description = "Forwards Gentis events to Loki and Grafana Live";
     homepage = "https://git.matheusfdl.dev/mateusfdl/channer";
     mainProgram = "connector";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
   };
 }

@@ -3,6 +3,7 @@
   imports = [
     ../../modules/darwin
     ../../modules/darwin/agent/claude-code.nix
+    ../../modules/darwin/agent/gentis.nix
     ../../modules/darwin/agent/paseo.nix
     ../../modules/darwin/desktop/apps.nix
     ../../modules/darwin/desktop/ghostty.nix
