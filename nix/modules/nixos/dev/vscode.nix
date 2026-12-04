@@ -16,7 +16,6 @@ let
     '';
   };
   vscode-marketplace = pkgs.nix-vscode-extensions.vscode-marketplace;
-  vscode-marketplace-universal = pkgs.nix-vscode-extensions.vscode-marketplace-universal;
 in
 {
   nixpkgs.overlays = [ inputs.nix-vscode-extensions.overlays.default ];
@@ -46,7 +45,7 @@ in
           wakatime.vscode-wakatime
         ])
         ++ [
-          vscode-marketplace-universal.vadimcn.vscode-lldb
+          pkgs.vscode-extensions.vadimcn.vscode-lldb
         ];
     })
   ];
