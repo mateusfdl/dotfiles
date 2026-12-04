@@ -6,6 +6,16 @@
 }:
 let
   zephyr = inputs.zephyr-nix.packages.${pkgs.stdenv.hostPlatform.system};
+  zephyrRequirements = pkgs.runCommand "zephyr-requirements" { } ''
+    mkdir -p $out/scripts
+    cp ${inputs.zephyr-nix.inputs.zephyr}/scripts/requirements*.txt $out/scripts
+    sed -i 's/^ruff==.*$/ruff/' $out/scripts/requirements-compliance.txt
+  '';
+  zephyrPythonEnv =
+    (inputs.zephyr-nix.lib.mkZephyr {
+      inherit pkgs;
+      zephyr-src = zephyrRequirements;
+    }).pythonEnv;
 in
 {
   environment.sessionVariables = {
@@ -17,7 +27,7 @@ in
     zephyr.sdkFull
     zephyr.hosttools-nix
 
-    zephyr.pythonEnv
+    zephyrPythonEnv
 
     cmake
     ninja
