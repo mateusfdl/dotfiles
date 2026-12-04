@@ -16,6 +16,8 @@
 
   networking.hostName = "beelink-n1";
 
+  home-manager.users.${username}.home.stateVersion = "25.11";
+
   virtualisation.docker.autoPrune.enable = true;
   users.users.${username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJOKp5xAxoqTYtxvBcT6W+FMkVb0Bd7qE9Xk2IbHIRFh"
