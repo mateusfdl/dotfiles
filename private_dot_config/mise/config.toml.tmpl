@@ -1,12 +1,10 @@
 [env]
-MISE_GO_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/go"
 MISE_LUA_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/lua"
-MISE_NODE_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/node"
 MISE_RUST_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/rust"
 
 [tools]
-go = "latest"
-node = "24.14.1"
+go = { version = "latest", postinstall = "xargs -n1 go install < ~/.config/mise/default-packages/go" }
+node = { version = "24.14.1", postinstall = "xargs npm install -g < ~/.config/mise/default-packages/node" }
 lua = "latest"
 pnpm = "latest"
 zig = "latest"
