@@ -7,11 +7,18 @@ MISE_RUST_DEFAULT_PACKAGES_FILE = "~/.config/mise/default-packages/rust"
 [tools]
 go = "latest"
 node = "24.14.1"
-rust = "stable"
 lua = "latest"
 pnpm = "latest"
 zig = "latest"
 bun = "latest"
+elixir = "latest"
+elixir-ls = "latest"
+erlang = "latest"
+hadolint = "latest"
+"pipx:cmakelang" = "latest"
+rust = { version = "stable", components = "clippy,rust-analyzer,rustfmt" }
+shellcheck = "latest"
+zls = "latest"
 {{- if eq .chezmoi.os "linux" }}
 k6 = "latest"
 opam = { version = "latest", asset_pattern = "opam-*-{gnu_arch}-{os}" }
@@ -28,6 +35,18 @@ tuist = "4.24.0"
 opam = "latest"
 flutter = "latest"
 {{- end }}
+
+[tools."github:vadimcn/codelldb"]
+version = "1.12.3"
+asset_pattern = "codelldb-{{ .chezmoi.os }}-{{ if eq .chezmoi.arch "amd64" }}x64{{ else }}{{ .chezmoi.arch }}{{ end }}.vsix"
+format = "zip"
+bin_path = "extension/adapter"
+
+[tools."github:microsoft/vscode-js-debug"]
+version = "1.140.1"
+asset_pattern = "js-debug-dap-*.tar.gz"
+strip_components = 1
+postinstall = '''mkdir -p "$MISE_TOOL_INSTALL_PATH/bin" && printf '#!/bin/sh\nexec node "%s/src/dapDebugServer.js" "$@"\n' "$MISE_TOOL_INSTALL_PATH" > "$MISE_TOOL_INSTALL_PATH/bin/js-debug-adapter" && chmod +x "$MISE_TOOL_INSTALL_PATH/bin/js-debug-adapter"'''
 
 [settings]
 go_set_gobin = true
