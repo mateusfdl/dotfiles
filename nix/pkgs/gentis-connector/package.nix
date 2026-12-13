@@ -19,10 +19,7 @@ buildGoModule {
 
   vendorHash = "sha256-VMKF82vS2W0aUR1Up3+3Su9IvkuUHO3Guj7jNamTbjA=";
 
-  subPackages = [
-    "cmd/connector"
-    "cmd/publish"
-  ];
+  subPackages = [ "cmd/connector" ];
 
   env.CGO_ENABLED = 0;
 
@@ -33,16 +30,12 @@ buildGoModule {
 
   doCheck = false;
 
-  postInstall = ''
-    mv "$out/bin/publish" "$out/bin/gentis-publish"
-  '';
-
   passthru = { inherit shortRev; };
 
   meta = {
     description = "Forwards Gentis events to Loki and Grafana Live";
     homepage = "https://git.matheusfdl.dev/mateusfdl/channer";
     mainProgram = "connector";
-    platforms = lib.platforms.unix;
+    platforms = lib.platforms.linux;
   };
 }
