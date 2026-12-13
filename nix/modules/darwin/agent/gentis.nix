@@ -1,4 +1,7 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.gentis-connector ];
+  environment.systemPackages = [
+    pkgs.gentis
+    pkgs.gentis-connector
+  ];
 }
