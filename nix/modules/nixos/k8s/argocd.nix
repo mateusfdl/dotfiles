@@ -211,7 +211,7 @@ let
       sources:
         - repoURL: https://dl.gitea.com/charts/
           chart: actions
-          targetRevision: 0.0.3
+          targetRevision: 0.1.4
           helm:
             valueFiles:
               - $values/services/gitea-runner/values.yaml
