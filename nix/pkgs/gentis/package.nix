@@ -4,18 +4,18 @@
   fetchFromGitHub,
 }:
 let
-  rev = "ec709f7557be12fd7c1a90b38183e6809080463f";
+  rev = "f9fc7a7e97c178ef86f105505062d263f7973d87";
   shortRev = lib.substring 0 7 rev;
 in
 buildGoModule (finalAttrs: {
   pname = "gentis";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "mateusfdl";
     repo = "zentis";
     inherit rev;
-    hash = "sha256-y+R960VCfsTg/iCpPzQeHNgEX9Ys8nItnBWFFGx8rk4=";
+    hash = "sha256-vj+5okwoJAsFRDau9GtY7JPWeoIuOWvSkCTsYDIFxyw=";
   };
 
   vendorHash = "sha256-wQHR/cOVZNrBOdjnCWAKKqHDMwuxebxrEz10zeyRaD0=";
@@ -36,10 +36,10 @@ buildGoModule (finalAttrs: {
   passthru = { inherit shortRev; };
 
   meta = {
-    description = "Real-time pub/sub server with gRPC and WebSocket transports";
+    description = "Real-time pub/sub server with gRPC and WebSocket transports, and its publish and subscribe client";
     homepage = "https://github.com/mateusfdl/zentis";
     license = lib.licenses.mit;
     mainProgram = "gentis";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
   };
 })
