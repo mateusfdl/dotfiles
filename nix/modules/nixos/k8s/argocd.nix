@@ -178,7 +178,7 @@ let
       sources:
         - repoURL: https://dl.gitea.com/charts/
           chart: gitea
-          targetRevision: 12.5.0
+          targetRevision: 12.7.0
           helm:
             valueFiles:
               - $values/services/gitea/values.yaml
