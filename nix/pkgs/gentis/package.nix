@@ -4,7 +4,7 @@
   fetchFromGitHub,
 }:
 let
-  rev = "f9fc7a7e97c178ef86f105505062d263f7973d87";
+  rev = "32264ee62d3f43c75309db17b1559af0474dbe23";
   shortRev = lib.substring 0 7 rev;
 in
 buildGoModule (finalAttrs: {
@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
     owner = "mateusfdl";
     repo = "zentis";
     inherit rev;
-    hash = "sha256-vj+5okwoJAsFRDau9GtY7JPWeoIuOWvSkCTsYDIFxyw=";
+    hash = "sha256-n8iqWAZTGUPK2sKJgyMKig9hvSXQbYBd9sCtngubIIQ=";
   };
 
   vendorHash = "sha256-wQHR/cOVZNrBOdjnCWAKKqHDMwuxebxrEz10zeyRaD0=";
