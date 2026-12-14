@@ -11,7 +11,6 @@ Then it uses `jq` to replace template placeholders and applies the rendered resu
 
 - Tmux: replaces the managed block in `~/.tmux/theme.conf`
 - Kitty: writes `~/.config/kitty/theme.conf`
-- Alacritty: writes `~/.config/alacritty/themes/.selected_theme.toml`
 - Ghostty: writes `~/.config/ghostty/themes/<theme>`, then points `~/.config/ghostty/switch-theme` at it (`theme=<theme>`) and reloads the config
 
 Ghostty notes: the rendered file is a Ghostty theme (one `palette = N=#hex` line per

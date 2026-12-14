@@ -2,10 +2,6 @@
 size = 20
 family = "IosevkaSS04 Nerd Font Mono"
 
-[alacritty.font]
-size = 16
-family = "IosevkaSS04 Nerd Font Mono"
-
 [notes.vault]
 path = "$HOME/Documents/personal-org-mode/Personal"
 
