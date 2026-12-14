@@ -2,6 +2,7 @@ alias home='cd $HOME'
 alias sp='cd $HOME/Documents/self/spike_code'
 alias codes='cd $HOME/Documents/self/matheus/codes'
 alias f="fzf --preview 'bat --style=numbers --color=always --line-range :500 {}'"
+alias eza='eza --icons=auto --git'
 
 # docker
 alias ps='docker compose ps -a'
@@ -28,7 +29,7 @@ alias gpush='git push --porcelain'
 alias gpull='git pull --porcelain'
 
 alias v='nvim "$@"'
-alias chezmoi-local='$HOME/.local/share/chezmoi/'
+alias chezmoi-local='cd "$(chezmoi source-path)"'
 alias pnvim='git -C $HOME/.config/nvim pull origin main'
 alias desk='tmux detach-client && ssh matheus@desktop'
 

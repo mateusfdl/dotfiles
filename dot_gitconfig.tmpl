@@ -23,6 +23,12 @@
 [interactive]
   diffFilter = delta --color-only
 
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+
 [github]
   user = mateusfdl
 
@@ -34,6 +40,9 @@
 [pull]
   mode = rebase
   rebase = true
+
+[push]
+  autoSetupRemote = true
 
 [rebase]
   autoStash = true

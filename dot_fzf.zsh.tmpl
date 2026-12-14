@@ -1,8 +1,3 @@
-{{ if eq .chezmoi.os "linux" }}
-if [[ ! "$PATH" == ~/.fzf/bin* ]]; then
-  PATH="${PATH:+${PATH}:}~/.fzf/bin"
-fi
-{{ end }}
 source <(fzf --zsh)
 
 export FZF_DEFAULT_OPTS='--height 1% --layout=reverse --bind "ctrl-y:execute-silent(echo {} | xclip -selection clipboard)" --bind "ctrl-c:execute-silent(cat {} | xclip -selection clipboard)"'

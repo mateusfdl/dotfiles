@@ -39,6 +39,7 @@
     ./zola.nix
   ];
 
-  home.stateVersion = "25.11";
   home.enableNixpkgsReleaseCheck = false;
+  home.shell.enableZshIntegration = false;
+  home.stateVersion = "25.11";
 }

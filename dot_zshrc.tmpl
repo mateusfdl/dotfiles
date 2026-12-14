@@ -10,11 +10,10 @@ if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
 fi
 
-if [[ -z "$__MISE_DIFF" ]]; then
-  eval "$(mise activate zsh)"
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook zsh)"
 fi
 
-source ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 export ZSH="$HOME/.zsh/oh-my-zsh"
 export ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
 source $ZSH/oh-my-zsh.sh
@@ -29,7 +28,6 @@ export OBSIDIAN_VAULT_PATH={{ .notes.vault.path }}
 
 [ -f "$HOME/z/z.sh" ] && . "$HOME/z/z.sh"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-[ -f "$HOME/.direnv" ] && . "$HOME/.direnv"
 [ -f "$HOME/.env" ] && . "$HOME/.env"
 [ -f "$HOME/.fzf.zsh" ] && . "$HOME/.fzf.zsh"
 [ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env"
