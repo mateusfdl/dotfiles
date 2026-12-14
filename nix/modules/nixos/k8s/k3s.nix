@@ -1,4 +1,8 @@
 { config, pkgs, ... }:
+let
+  nodeInterface = "k3s0";
+  nodeIp = "10.255.255.1";
+in
 {
   services.k3s = {
     enable = true;
@@ -8,7 +12,21 @@
       "--disable=traefik"
       "--write-kubeconfig-mode=0640"
       "--tls-san=${config.networking.hostName}"
+      "--node-ip=${nodeIp}"
     ];
+  };
+
+  networking.networkmanager.ensureProfiles.profiles.${nodeInterface} = {
+    connection = {
+      id = nodeInterface;
+      type = "dummy";
+      interface-name = nodeInterface;
+    };
+    ipv4 = {
+      method = "manual";
+      address1 = "${nodeIp}/32";
+    };
+    ipv6.method = "disabled";
   };
 
   networking.firewall = {
