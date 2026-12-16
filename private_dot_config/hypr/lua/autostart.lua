@@ -1,0 +1,21 @@
+local home = os.getenv("HOME")
+
+hl.on("hyprland.start", function()
+	hl.exec_cmd("awww-daemon --format xrgb")
+	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	hl.exec_cmd("nm-applet --indicator")
+	hl.exec_cmd("blueman-applet")
+	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+	hl.exec_cmd("hypridle")
+
+	hl.dispatch(hl.dsp.exec_cmd("ghostty", { workspace = "1 silent" }))
+	hl.dispatch(hl.dsp.exec_cmd("brave", { workspace = "2 silent" }))
+	hl.dispatch(hl.dsp.exec_cmd("discord", { workspace = "3 silent" }))
+	hl.dispatch(hl.dsp.exec_cmd("obsidian", { workspace = "4 silent" }))
+	hl.dispatch(hl.dsp.exec_cmd("spotify", { workspace = "5 silent" }))
+	hl.dispatch(hl.dsp.exec_cmd("paseo", { workspace = "6 silent" }))
+
+	hl.exec_cmd(home .. "/scripts/wakatime_session")
+end)

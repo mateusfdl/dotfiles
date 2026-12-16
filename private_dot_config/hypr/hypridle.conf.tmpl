@@ -1,0 +1,11 @@
+general {
+    lock_cmd = {{ .chezmoi.homeDir }}/.config/hypr/scripts/lock.sh
+    # before_sleep_cmd = loginctl lock-session  # disabled: lockscreen cannot render
+    after_sleep_cmd = {{ .chezmoi.homeDir }}/.config/hypr/scripts/displays-on.sh
+    ignore_dbus_inhibit = false
+}
+
+listener {
+    timeout = 1200
+    # on-timeout = loginctl lock-session  # disabled: lockscreen cannot render
+}
