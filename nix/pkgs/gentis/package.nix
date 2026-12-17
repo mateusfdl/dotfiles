@@ -4,18 +4,18 @@
   fetchFromGitHub,
 }:
 let
-  rev = "32264ee62d3f43c75309db17b1559af0474dbe23";
+  rev = "c0079d498d76142a64dbfb78ca39b4df91c0282e";
   shortRev = lib.substring 0 7 rev;
 in
 buildGoModule (finalAttrs: {
   pname = "gentis";
-  version = "0-unstable-2026-12-12";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "mateusfdl";
     repo = "zentis";
     inherit rev;
-    hash = "sha256-n8iqWAZTGUPK2sKJgyMKig9hvSXQbYBd9sCtngubIIQ=";
+    hash = "sha256-D8B2ONTfc+bSl22QzwGrpw6jb7LhWcfTzWsIk52QDBU=";
   };
 
   vendorHash = "sha256-wQHR/cOVZNrBOdjnCWAKKqHDMwuxebxrEz10zeyRaD0=";
