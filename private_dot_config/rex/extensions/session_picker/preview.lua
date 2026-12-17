@@ -37,16 +37,17 @@ local function parse(content)
 	return lines
 end
 
-local function capture(session_id, origin_block_id)
+local function capture(session, origin_block_id)
+	local server = session.host.server
 	local block_id = origin_block_id
-	if session_id ~= rex.session_id then
-		block_id = sessions.focused_block_id(session_id)
+	if session.session_id ~= rex.session_id then
+		block_id = sessions.focused_block_id(server, session.session_id)
 	end
-	return terminal.capture({ session_id = session_id, block_id = block_id })
+	return terminal.capture(server, { session_id = session.session_id, block_id = block_id })
 end
 
-function M.load(session_id, origin_block_id)
-	local ok, content = pcall(capture, session_id, origin_block_id)
+function M.load(session, origin_block_id)
+	local ok, content = pcall(capture, session, origin_block_id)
 	if not ok then
 		return parse("Preview unavailable: " .. tostring(content))
 	end

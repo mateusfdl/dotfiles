@@ -1,3 +1,4 @@
+local clients = require("extensions.session_picker.clients")
 local input = require("extensions.session_picker.input")
 local picker = require("extensions.session_picker.picker")
 local protocol = require("extensions.session_picker.protocol")
@@ -10,7 +11,8 @@ function M.show_list(state)
 end
 
 local function show_create(state)
-	picker.show(state, "create", "New session >", "")
+	state.target_host = picker.selected_host(state)
+	picker.show(state, "create", "New session on " .. state.target_host.label .. " >", "")
 end
 
 local function show_rename(state)
@@ -28,7 +30,7 @@ local function show_close(state)
 end
 
 local function create(state)
-	local session_id = sessions.create(state.text)
+	local session_id = sessions.create(state.target_host.server, state.text)
 	state.query = ""
 	M.show_list(state)
 	picker.reload(state)
@@ -36,7 +38,7 @@ local function create(state)
 end
 
 local function rename(state)
-	sessions.rename(state.target.session_id, state.text)
+	sessions.rename(state.target.host.server, state.target.session_id, state.text)
 	M.show_list(state)
 	picker.reload(state)
 	picker.select(state, state.target.session_id)
@@ -45,7 +47,7 @@ end
 local function confirm_close(state, key)
 	M.show_list(state)
 	if key.text == "y" or key.text == "Y" then
-		sessions.close(state.target.session_id)
+		sessions.close(state.target.host.server, state.target.session_id)
 		picker.reload(state)
 	end
 end
@@ -58,12 +60,19 @@ local function move_down(state)
 	picker.move(state, 1)
 end
 
-local function answer_select(state)
-	state.answer = protocol.answer(protocol.select, picker.selected_session(state).session_id)
-end
-
 local function answer_exit(state)
 	state.answer = protocol.answer(protocol.exit, "")
+end
+
+local function answer_select(state)
+	local session = picker.selected_session(state)
+	if session.host.is_local then
+		state.answer = protocol.answer(protocol.select, session.session_id)
+		return
+	end
+
+	clients.select_session(state.origin_client_id, session)
+	answer_exit(state)
 end
 
 local function edit_text(state, key)

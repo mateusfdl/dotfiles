@@ -16,25 +16,49 @@ local function at(row, column)
 	return string.format("\27[%d;%dH", row, column)
 end
 
-local function draw_session(output, row, session, is_selected, is_current)
-	local marker = "  "
-	if is_selected then
-		marker = accent .. bold .. "▌ "
-	end
-	local suffix = ""
-	if is_current then
-		suffix = reset .. dim .. "  current"
-	end
-	table.insert(output, at(row, 1) .. marker .. session.label .. suffix .. reset)
+local function draw_host(output, row, item)
+	table.insert(output, at(row, 3) .. bold .. item.host.label .. reset .. dim .. "  " .. item.problem .. reset)
 end
 
-local function draw_sessions(output, model, height)
-	local first = math.max(model.selected - height + 1, 1)
-	local last = math.min(first + height - 1, #model.matches)
-	for index = first, last do
-		local session = model.matches[index]
-		local is_current = session.session_id == model.current_id
-		draw_session(output, body_top + index - first, session, index == model.selected, is_current)
+local function draw_session(output, row, item, model, next_item)
+	local marker = "  "
+	local style = ""
+	if item.index == model.selected then
+		marker = accent .. bold .. "▌ " .. reset
+		style = accent .. bold
+	end
+	local branch = "├─ "
+	if next_item == nil or next_item.kind ~= "session" then
+		branch = "└─ "
+	end
+	local suffix = ""
+	if item.session.session_id == model.current_id then
+		suffix = reset .. dim .. "  current"
+	end
+	local label = style .. item.session.label .. suffix
+	table.insert(output, at(row, 1) .. marker .. dim .. branch .. reset .. label .. reset)
+end
+
+local row_drawers = {
+	host = draw_host,
+	session = draw_session,
+}
+
+local function selected_row(model)
+	for position, item in ipairs(model.tree) do
+		if item.kind == "session" and item.index == model.selected then
+			return position
+		end
+	end
+	return 1
+end
+
+local function draw_rows(output, model, height)
+	local first = math.max(selected_row(model) - height + 1, 1)
+	local last = math.min(first + height - 1, #model.tree)
+	for position = first, last do
+		local item = model.tree[position]
+		row_drawers[item.kind](output, body_top + position - first, item, model, model.tree[position + 1])
 	end
 end
 
@@ -56,7 +80,7 @@ function M.render(model)
 	local height = math.max(model.rows - body_top, 0)
 	local output = { begin_frame }
 	table.insert(output, at(2, 3) .. danger .. model.notice .. reset)
-	draw_sessions(output, model, height)
+	draw_rows(output, model, height)
 	draw_preview(output, model, height)
 	table.insert(output, at(model.rows, 1) .. clear_to_end .. dim .. model.help .. reset)
 	table.insert(output, at(1, 1) .. accent .. bold .. model.title .. reset .. " " .. model.text)

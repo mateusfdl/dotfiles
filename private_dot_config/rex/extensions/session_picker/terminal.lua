@@ -8,8 +8,8 @@ local M = {
 	shell = creator .. ".shell",
 }
 
-local function call(method, target, args)
-	return unwrap(rex.call(creator .. "." .. method, {
+local function call(server, method, target, args)
+	return unwrap(server.call(creator .. "." .. method, {
 		session_id = target.session_id,
 		block_id = target.block_id,
 		args = args,
@@ -17,15 +17,15 @@ local function call(method, target, args)
 end
 
 function M.size(target)
-	return call("size", target, {})
+	return call(rex, "size", target, {})
 end
 
 function M.write(target, data)
-	call("write", target, { data = data })
+	call(rex, "write", target, { data = data })
 end
 
-function M.capture(target)
-	local result = call("format", target, {
+function M.capture(server, target)
+	local result = call(server, "format", target, {
 		format = "vt",
 		max_bytes = capture_bytes,
 		trim = true,
@@ -35,7 +35,7 @@ function M.capture(target)
 	end
 
 	local offset = math.max(result.total - capture_bytes, 0)
-	local tail = call("blob_read", target, {
+	local tail = call(server, "blob_read", target, {
 		id = result.id,
 		max_bytes = max_response_bytes,
 		offset = offset,

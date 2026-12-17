@@ -5,8 +5,8 @@ local unwrap = require("lib.result").unwrap
 local M = {}
 
 local mode = "session_picker"
-local script = os.getenv("HOME") .. "/.config/rex/session_picker.lua"
-local start_command = 'stty raw -echo min 0 time 1 && exec rex do "$1" origin_block_id="$2"'
+local start_command = "stty raw -echo min 0 time 1 && exec rex do "
+	.. '"$HOME/.config/rex/session_picker.lua" origin_block_id="$1" origin_client_id="$2"'
 local answer_attempts = 200
 local answer_poll_seconds = "0.01"
 
@@ -32,7 +32,7 @@ local function open_popup(ctx)
 			flavor = terminal.shell,
 			label = protocol.encode(0, protocol.answer(protocol.stay, "")),
 			options = {
-				command = { "/bin/sh", "-c", start_command, "session-picker", script, ctx.block_id },
+				command = { "/bin/sh", "-c", start_command, "session-picker", ctx.block_id, ctx.client_id },
 				shell = "none",
 			},
 		}),

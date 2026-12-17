@@ -1,9 +1,9 @@
+local hosts = require("extensions.session_picker.hosts")
 local input = require("extensions.session_picker.input")
 local picker = require("extensions.session_picker.picker")
 local preview = require("extensions.session_picker.preview")
 local protocol = require("extensions.session_picker.protocol")
 local screen = require("extensions.session_picker.screen")
-local sessions = require("extensions.session_picker.sessions")
 local terminal = require("extensions.session_picker.terminal")
 local views = require("extensions.session_picker.views")
 local unwrap = require("lib.result").unwrap
@@ -20,7 +20,7 @@ local function preview_lines(state)
 
 	local session_id = session.session_id
 	if state.previews[session_id] == nil then
-		local lines = preview.load(session_id, state.origin_block_id)
+		local lines = preview.load(session, state.origin_block_id)
 		if #lines == 0 then
 			return lines
 		end
@@ -35,10 +35,10 @@ local function draw(state)
 		columns = size.columns,
 		current_id = rex.session_id,
 		help = views.help(state),
-		matches = state.matches,
 		notice = state.notice,
 		preview = preview_lines(state),
 		rows = size.rows,
+		tree = state.rows,
 		selected = state.selected,
 		text = state.text,
 		title = state.title,
@@ -87,9 +87,8 @@ local function handle_idle(state)
 	end
 end
 
-function M.run(origin_block_id)
-	local state = picker.new(origin_block_id)
-	sessions.connect()
+function M.run(origin_block_id, origin_client_id)
+	local state = picker.new(origin_block_id, origin_client_id, hosts.list())
 	picker.reload(state)
 	views.show_list(state)
 	io.write(screen.enter_alternate)

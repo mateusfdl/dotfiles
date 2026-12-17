@@ -4,20 +4,23 @@ local sessions = require("extensions.session_picker.sessions")
 
 local M = {}
 
-function M.new(origin_block_id)
+function M.new(origin_block_id, origin_client_id, hosts)
 	return {
 		answer = protocol.answer(protocol.stay, ""),
 		frame = "",
+		groups = {},
+		hosts = hosts,
 		idle_ticks = 0,
 		matches = {},
 		notice = "",
 		origin_block_id = origin_block_id,
+		origin_client_id = origin_client_id,
 		previews = {},
 		query = "",
+		rows = {},
 		running = true,
 		selected = 1,
 		sequence = 0,
-		sessions = {},
 	}
 end
 
@@ -29,12 +32,36 @@ end
 
 function M.search(state, query)
 	state.query = query
-	state.matches = filter.apply(state.sessions, query)
+	state.matches = {}
+	state.rows = {}
+	for _, group in ipairs(state.groups) do
+		table.insert(state.rows, { kind = "host", host = group.host, problem = group.problem })
+		for _, session in ipairs(filter.apply(group.sessions, query)) do
+			table.insert(state.matches, session)
+			table.insert(state.rows, { kind = "session", session = session, index = #state.matches })
+		end
+	end
 	state.selected = 1
 end
 
+local function fetch_sessions(host)
+	sessions.connect(host.server)
+	return sessions.list(host)
+end
+
+local function load_group(host)
+	local ok, result = pcall(fetch_sessions, host)
+	if not ok then
+		return { host = host, sessions = {}, problem = tostring(result) }
+	end
+	return { host = host, sessions = result, problem = "" }
+end
+
 function M.reload(state)
-	state.sessions = sessions.list()
+	state.groups = {}
+	for _, host in ipairs(state.hosts) do
+		table.insert(state.groups, load_group(host))
+	end
 	M.search(state, state.query)
 end
 
@@ -56,6 +83,14 @@ function M.selected_session(state)
 		error("No session matches", 0)
 	end
 	return session
+end
+
+function M.selected_host(state)
+	local session = state.matches[state.selected]
+	if session == nil then
+		return state.hosts[1]
+	end
+	return session.host
 end
 
 return M
