@@ -1,4 +1,5 @@
 yaml-language-server
+bash-language-server
 lua-fmt
 npm-check-updates
 @biomejs/biome
