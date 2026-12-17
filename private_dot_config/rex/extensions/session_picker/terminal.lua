@@ -24,6 +24,10 @@ function M.write(target, data)
 	call(rex, "write", target, { data = data })
 end
 
+function M.is_running(target)
+	return call(rex, "process", target, {}).child ~= nil
+end
+
 function M.capture(server, target)
 	local result = call(server, "format", target, {
 		format = "vt",

@@ -97,6 +97,10 @@ local function handle_key(ctx, args)
 		forward_key(labels, args.key)
 		return
 	end
+	if not terminal.is_running(ctx) then
+		close_popup(ctx)
+		return
+	end
 
 	terminal.write(ctx, bytes)
 	local answer = wait_for_answer(ctx, label)
