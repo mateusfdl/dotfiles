@@ -1,7 +1,7 @@
 golang.org/x/lint/golint@latest
 golang.org/x/tools/gopls@latest
 github.com/onsi/ginkgo/v2/ginkgo@latest
-github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
 github.com/go-delve/delve/cmd/dlv@latest
 mvdan.cc/gofumpt@latest
 github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
