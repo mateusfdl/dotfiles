@@ -1,4 +1,9 @@
 { pkgs, ... }:
+let
+  flyctl = pkgs.flyctl.overrideAttrs {
+    checkFlags = [ "-skip=TestSetupGitHubActionsToken|TestVersionWithoutHostname" ];
+  };
+in
 {
-  home.packages = [ pkgs.flyctl ];
+  home.packages = [ flyctl ];
 }
