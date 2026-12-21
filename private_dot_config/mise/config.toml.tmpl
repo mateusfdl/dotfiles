@@ -47,6 +47,7 @@ strip_components = 1
 postinstall = '''mkdir -p "$MISE_TOOL_INSTALL_PATH/bin" && printf '#!/bin/sh\nexec node "%s/src/dapDebugServer.js" "$@"\n' "$MISE_TOOL_INSTALL_PATH" > "$MISE_TOOL_INSTALL_PATH/bin/js-debug-adapter" && chmod +x "$MISE_TOOL_INSTALL_PATH/bin/js-debug-adapter"'''
 
 [settings]
+disable_tools = ["ruby"]
 go_set_gobin = true
 
 [settings.node]
