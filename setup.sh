@@ -268,9 +268,9 @@ install_homebrew() {
   /bin/bash -c "$installer"
 }
 
-back_up_shell_files() {
+back_up_etc_files() {
   local file backup
-  for file in /etc/bashrc /etc/zshrc; do
+  for file in /etc/bashrc /etc/zshrc /etc/nix/nix.custom.conf; do
     backup="$file.before-nix-darwin"
     [[ -f "$file" && ! -L "$file" ]] || continue
     [[ ! -e "$backup" && ! -L "$backup" ]] || fail "$backup already exists: check it and $file"
@@ -296,7 +296,7 @@ activate_system() {
     return
   fi
 
-  back_up_shell_files
+  back_up_etc_files
   create_synthetic_conf
 
   log "Activate nix-darwin"
