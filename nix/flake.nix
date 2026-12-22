@@ -9,6 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+
     zephyr-nix.url = "github:adisbladis/zephyr-nix";
 
     nix-vscode-extensions = {
@@ -59,6 +61,7 @@
           inherit system;
           specialArgs = { inherit inputs username; };
           modules = modules ++ [
+            inputs.determinate.darwinModules.default
             inputs.home-manager.darwinModules.home-manager
             homeManagerSettings
           ];
