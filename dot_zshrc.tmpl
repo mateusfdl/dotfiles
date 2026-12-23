@@ -34,6 +34,7 @@ export OBSIDIAN_VAULT_PATH={{ .notes.vault.path }}
 [ -f "$HOME/.alias" ] && . "$HOME/.alias"
 [ -f "$HOME/.scripts" ] && . "$HOME/.scripts"
 [ -f "$HOME/.tokens" ] && . "$HOME/.tokens"
+[ -f "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh" ] && . "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
 {{- if eq .chezmoi.os "linux" }}
 [ -f "$HOME/.wsl" ] && . "$HOME/.wsl"
 [ -f "$HOME/.wslpaths" ] && . "$HOME/.wslpaths"
