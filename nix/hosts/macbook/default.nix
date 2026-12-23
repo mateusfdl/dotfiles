@@ -6,6 +6,7 @@
     ../../modules/darwin/agent/gentis.nix
     ../../modules/darwin/agent/paseo.nix
     ../../modules/darwin/desktop/apps.nix
+    ../../modules/darwin/desktop/fonts.nix
     ../../modules/darwin/desktop/ghostty.nix
     ../../modules/darwin/dev/cloud.nix
     ../../modules/darwin/dev/docker.nix
