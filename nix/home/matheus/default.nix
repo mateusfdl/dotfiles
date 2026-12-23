@@ -13,6 +13,7 @@
     ./gh.nix
     ./git.nix
     ./graphviz.nix
+    ./hunk.nix
     ./hyperfine.nix
     ./jq.nix
     ./kata.nix
