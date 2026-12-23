@@ -15,6 +15,7 @@ function M.new(origin_block_id, origin_client_id, hosts)
 		notice = "",
 		origin_block_id = origin_block_id,
 		origin_client_id = origin_client_id,
+		pending = {},
 		previews = {},
 		query = "",
 		rows = {},
@@ -57,8 +58,17 @@ local function load_group(host)
 	return { host = host, sessions = result, problem = "" }
 end
 
+function M.start(state)
+	for index, host in ipairs(state.hosts) do
+		state.groups[index] = { host = host, sessions = {}, problem = "loading" }
+		table.insert(state.pending, index)
+	end
+	M.load_next(state)
+end
+
 function M.reload(state)
 	state.groups = {}
+	state.pending = {}
 	for _, host in ipairs(state.hosts) do
 		table.insert(state.groups, load_group(host))
 	end
@@ -70,6 +80,20 @@ function M.select(state, session_id)
 		if session.session_id == session_id then
 			state.selected = index
 		end
+	end
+end
+
+function M.load_next(state)
+	local index = table.remove(state.pending, 1)
+	if index == nil then
+		return
+	end
+
+	local selected = state.matches[state.selected]
+	state.groups[index] = load_group(state.hosts[index])
+	M.search(state, state.query)
+	if selected ~= nil then
+		M.select(state, selected.session_id)
 	end
 end
 

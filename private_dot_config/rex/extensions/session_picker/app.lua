@@ -89,7 +89,7 @@ end
 
 function M.run(origin_block_id, origin_client_id)
 	local state = picker.new(origin_block_id, origin_client_id, hosts.list())
-	picker.reload(state)
+	picker.start(state)
 	views.show_list(state)
 	io.write(screen.enter_alternate)
 	draw(state)
@@ -98,6 +98,7 @@ function M.run(origin_block_id, origin_client_id)
 		local key = input.read()
 		if key.name == "idle" then
 			handle_idle(state)
+			picker.load_next(state)
 		else
 			handle_key(state, key)
 		end
