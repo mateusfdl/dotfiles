@@ -62,6 +62,8 @@ path_prepend "/run/current-system/sw/bin"
 path_prepend "/etc/profiles/per-user/$USER/bin"
 {{- end }}
 
+[ -n "$REX_BIN_DIR" ] && path_prepend "$REX_BIN_DIR"
+
 if [[ -z "$TMUX" && -z "$REX_BLOCK" && -z "$ZSH_EXECUTION_STRING" && -t 0 ]]; then
   tmux attach || exec tmux new-session -s Personal;
 fi
