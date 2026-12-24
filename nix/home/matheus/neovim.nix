@@ -1,4 +1,10 @@
 { pkgs, ... }:
 {
-  home.packages = [ pkgs.neovim ];
+  home.packages = with pkgs; [
+    deadnix
+    neovim-unwrapped
+    nil
+    nixfmt
+    statix
+  ];
 }
