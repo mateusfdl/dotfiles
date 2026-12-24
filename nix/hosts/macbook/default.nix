@@ -15,7 +15,6 @@
     ../../modules/darwin/dev/tools.nix
     ../../modules/darwin/dev/vscode.nix
     ../../modules/darwin/media/media.nix
-    ../../modules/darwin/networking/wireguard.nix
   ];
 
   networking.hostName = "macbook";

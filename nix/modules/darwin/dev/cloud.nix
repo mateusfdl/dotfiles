@@ -1,7 +1,4 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    awscli2
-    circleci-cli
-  ];
+  environment.systemPackages = [ pkgs.awscli2 ];
 }

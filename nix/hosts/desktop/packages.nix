@@ -9,6 +9,5 @@
     unzip
     vim
     wget
-    wireguard-tools
   ];
 }

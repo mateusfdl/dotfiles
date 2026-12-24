@@ -53,7 +53,6 @@ in
     git-lfs
     gnupg
     graphviz
-    hunk
     hyperfine
     jq
     lazydocker
@@ -82,7 +81,6 @@ in
     uv
     vikunja-cli
     yq-go
-    zola
   ];
 
   home.sessionPath = [ "$HOME/.local/share/gem/ruby/${ruby.version.libDir}/bin" ];
