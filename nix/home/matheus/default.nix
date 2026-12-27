@@ -22,6 +22,8 @@ let
   ruby = pkgs.ruby_4_0;
   rubyEnv = ruby.withPackages (_: builtins.attrValues (ruby.buildGems ./ruby/gemset.nix));
 
+  trunk = inputs.trunk.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   z = pkgs.fetchFromGitHub {
     owner = "rupa";
     repo = "z";
@@ -78,6 +80,7 @@ in
     tmuxinator
     tokei
     tree-sitter
+    trunk
     uv
     vikunja-cli
     yq-go

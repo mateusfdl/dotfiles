@@ -395,7 +395,29 @@
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs_3",
         "rex": "rex",
+        "trunk": "trunk",
         "zephyr-nix": "zephyr-nix"
+      }
+    },
+    "trunk": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798248205,
+        "narHash": "sha256-HC0td9GiJkIgcmvSXkkhIcGr4YNeKliI4/iUyP2PaNY=",
+        "owner": "joaofnds",
+        "repo": "trunk",
+        "rev": "1c27a43b6c71e7d9c9d3b156a46bcb57a3120265",
+        "type": "github"
+      },
+      "original": {
+        "owner": "joaofnds",
+        "ref": "nix",
+        "repo": "trunk",
+        "type": "github"
       }
     },
     "uv-python": {
