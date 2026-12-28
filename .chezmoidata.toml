@@ -5,6 +5,9 @@ family = "IosevkaSS04 Nerd Font Mono"
 [notes.vault]
 path = "$HOME/Documents/personal-org-mode/Personal"
 
+[llm.vault]
+path = "$HOME/Documents/personal-org-mode/LLM"
+
 [git]
 name = "Matheus Lima"
 email = "matheus.limastack@gmail.com"

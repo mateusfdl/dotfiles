@@ -24,8 +24,6 @@ export GPG_TTY=$(tty)
 export LIGHT_THEME={{ .themes.light  }}
 export DARK_THEME={{ .themes.dark }}
 
-export OBSIDIAN_VAULT_PATH={{ .notes.vault.path }}
-
 [ -f "$HOME/z/z.sh" ] && . "$HOME/z/z.sh"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 [ -f "$HOME/.env" ] && . "$HOME/.env"
