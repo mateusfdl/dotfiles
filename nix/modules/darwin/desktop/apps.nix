@@ -6,6 +6,7 @@
       "obsidian"
       "paseo"
       "pop-app"
+      "rex-app"
       "spotify"
       "tailscale-app"
     ];
