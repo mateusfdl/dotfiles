@@ -6,7 +6,7 @@
     open-sans
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
-    nerd-fonts.monaspace
+    nerd-fonts.monaspice
     material-icons
     material-symbols
     sf-pro-fonts
