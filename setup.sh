@@ -14,7 +14,10 @@ readonly NIX_BIN="/nix/var/nix/profiles/default/bin/nix"
 readonly NIX_PROFILE="/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
 readonly BREW_BIN="/opt/homebrew/bin/brew"
 readonly CURRENT_SYSTEM="/run/current-system"
+readonly NIX_VOLUME="Nix Store"
+readonly NIX_MOUNT_DAEMON="/Library/LaunchDaemons/org.nixos.darwin-store.plist"
 readonly SYNTHETIC_CONF="/etc/synthetic.conf"
+readonly FSTAB="/etc/fstab"
 readonly GHOSTTY_DIR="$HOME/.config/ghostty"
 readonly FONT_DIR="$HOME/Library/Fonts"
 readonly FONT_WORK_DIR="$HOME/.cache/dotfiles-iosevka"
@@ -111,13 +114,26 @@ install_command_line_tools() {
   done
 }
 
+check_nix_mount() {
+  grep -qsx 'nix' "$SYNTHETIC_CONF" || fail "$SYNTHETIC_CONF has no nix line: /nix will not exist after a restart"
+  grep -qsE '^[^#[:space:]]+[[:space:]]+/nix[[:space:]]' "$FSTAB" ||
+    fail "$FSTAB has no /nix entry: the Nix volume will not mount at /nix after a restart"
+  [[ -f "$NIX_MOUNT_DAEMON" ]] ||
+    fail "$NIX_MOUNT_DAEMON is missing: the Nix volume will not mount after a restart"
+  skip "Nix startup mount"
+}
+
 install_nix() {
   if [[ -x "$NIX_BIN" ]]; then
     skip "Nix"
   else
-    log "Install Determinate Nix"
-    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+    ! diskutil info "$NIX_VOLUME" >/dev/null 2>&1 ||
+      fail "the $NIX_VOLUME volume exists but Nix is not at /nix: repair the mount, do not install Nix again"
+
+    log "Install Nix"
+    curl --proto '=https' --tlsv1.2 -sSf -L https://nixos.org/nix/install | sh -s -- --daemon
   fi
+  check_nix_mount
 
   set +u
   . "$NIX_PROFILE"
@@ -270,7 +286,7 @@ install_homebrew() {
 
 back_up_etc_files() {
   local file backup
-  for file in /etc/bashrc /etc/zshrc /etc/nix/nix.custom.conf; do
+  for file in /etc/bashrc /etc/zshrc /etc/nix/nix.conf; do
     backup="$file.before-nix-darwin"
     [[ -f "$file" && ! -L "$file" ]] || continue
     [[ ! -e "$backup" && ! -L "$backup" ]] || fail "$backup already exists: check it and $file"
@@ -280,16 +296,6 @@ back_up_etc_files() {
   done
 }
 
-create_synthetic_conf() {
-  if [[ -e "$SYNTHETIC_CONF" ]]; then
-    skip "$SYNTHETIC_CONF"
-    return
-  fi
-
-  log "Create $SYNTHETIC_CONF"
-  printf 'nix\n' | sudo tee "$SYNTHETIC_CONF" >/dev/null
-}
-
 activate_system() {
   if system_is_active; then
     skip "nix-darwin"
@@ -297,7 +303,6 @@ activate_system() {
   fi
 
   back_up_etc_files
-  create_synthetic_conf
 
   log "Activate nix-darwin"
   sudo -H "${NIX[@]}" run --inputs-from "$DOTFILES_DIR/nix" nix-darwin#darwin-rebuild -- \
